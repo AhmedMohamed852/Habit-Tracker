@@ -1,4 +1,4 @@
-package ahmed.com.springboot.habittracker.dto.baseDto;
+package ahmed.com.springboot.habittracker.dto.request;
 
 import ahmed.com.springboot.habittracker.model.enums.HabitFrequency;
 import jakarta.validation.constraints.*;
@@ -10,7 +10,10 @@ import java.time.LocalDate;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class HabitDto {
+public class HabitDtoRequest {
+
+
+    private Long id;
 
     @NotBlank(message = "habit.name.is.required")
     private String name ;
@@ -23,5 +26,7 @@ public class HabitDto {
 
     @NotNull(message = "habit.frequency.is.required")
     private HabitFrequency frequency;
+
+    private Long user_id;
 
 }

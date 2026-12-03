@@ -1,17 +1,30 @@
 package ahmed.com.springboot.habittracker.mapper;
 
 
-import ahmed.com.springboot.habittracker.dto.baseDto.HabitDto;
+import ahmed.com.springboot.habittracker.dto.request.HabitDtoRequest;
+import ahmed.com.springboot.habittracker.dto.request.HabitUpdateRequestDto;
+import ahmed.com.springboot.habittracker.dto.request.UserUpdateRequestDto;
+import ahmed.com.springboot.habittracker.dto.response.HabitDtoResponse;
 import ahmed.com.springboot.habittracker.model.entity.Habit;
-import org.mapstruct.Mapper;
-import org.mapstruct.ReportingPolicy;
+import ahmed.com.springboot.habittracker.model.entity.User;
+import org.mapstruct.*;
 
 @Mapper(componentModel = "spring" , unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface HabitMapper {
 
-    Habit To_habitEntity (HabitDto habitDto);
+    Habit toEntity (HabitDtoRequest habitDtoRequest);
 
-    HabitDto To_habit_Dto (Habit habit);
+    HabitDtoRequest toDto_Request (Habit habit);
 
+    HabitDtoResponse toDto_Response (Habit habit);
+
+    @BeanMapping(
+            nullValuePropertyMappingStrategy =
+                    NullValuePropertyMappingStrategy.IGNORE
+    )
+    void updateEntity(
+            HabitUpdateRequestDto habitDtoRequest,
+            @MappingTarget Habit habit
+    );
 
 }

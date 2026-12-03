@@ -12,7 +12,6 @@ import lombok.*;
 public class UserDtoRequest {
 
 
-
     @NotBlank(message = "your.name.must.not.be.blank")
     private String fullName;
 

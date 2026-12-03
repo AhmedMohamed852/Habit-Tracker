@@ -72,7 +72,12 @@ public class UserService_Impl implements UserService {
         return userMapper.toDto(user);
     }
 
-
+    //todo ________________ Get_UserProxy_ById __________________
+    @Override
+    @Transactional(readOnly = true)
+    public User getUserReferenceById(Long id) {
+      return  userRepo.getReferenceById(id);
+    }
 
 
     //todo ____________________________________________________

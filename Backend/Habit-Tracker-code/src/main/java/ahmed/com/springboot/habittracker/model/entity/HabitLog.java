@@ -27,7 +27,7 @@ public class HabitLog extends BaseEntity{
 
     // ToDo __________________- Relations -_____________________________
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     @JoinColumn(name = "habit_id" , nullable = false)
     private Habit habit;
 
