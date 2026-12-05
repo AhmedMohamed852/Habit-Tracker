@@ -7,9 +7,9 @@ import ahmed.com.springboot.habittracker.model.entity.User;
 
 public interface UserService {
 
-    void creatUser(UserDtoRequest userDtoRequest);
+    UserDtoResponse creatUser(UserDtoRequest userDtoRequest);
 
-    void updateUser(UserUpdateRequestDto userDtoRequest);
+    UserDtoResponse updateUser(UserUpdateRequestDto userDtoRequest);
 
 
     void deleteUserBy_Id(Long  id);

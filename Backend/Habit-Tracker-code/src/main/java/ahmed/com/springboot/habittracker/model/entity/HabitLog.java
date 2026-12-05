@@ -21,8 +21,6 @@ public class HabitLog extends BaseEntity{
 
     private boolean completed = false;
 
-    private String note;
-
 
 
     // ToDo __________________- Relations -_____________________________

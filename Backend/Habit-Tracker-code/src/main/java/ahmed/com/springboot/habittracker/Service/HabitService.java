@@ -9,9 +9,9 @@ import java.util.List;
 
 public interface HabitService {
 
-    void createHabit(HabitDtoRequest habitDtoRequest);
+    HabitDtoResponse createHabit(Long user_id ,HabitDtoRequest habitDtoRequest);
 
-    void updateHabit(Long id, Long userId, HabitUpdateRequestDto request);
+    HabitDtoResponse updateHabit(Long id, Long userId, HabitUpdateRequestDto request);
 
     HabitDtoResponse getHabitById(Long id);
 

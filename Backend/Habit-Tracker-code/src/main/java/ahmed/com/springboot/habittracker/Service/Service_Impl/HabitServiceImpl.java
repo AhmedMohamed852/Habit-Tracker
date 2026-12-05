@@ -39,25 +39,25 @@ public class HabitServiceImpl implements HabitService {
     //todo ___________________ Creat_New_Habit _____________________
     @Override
     @Transactional
-    public void createHabit(HabitDtoRequest habitDtoRequest) {
+    public HabitDtoResponse createHabit(Long user_id ,  HabitDtoRequest habitDtoRequest) {
 
-        if(Objects.isNull(habitDtoRequest.getUser_id())) {
+        if(Objects.isNull(user_id)) {
             throw new UserNotFoundException();
         }
 
-        User currentUser = userService.getUserReferenceById(habitDtoRequest.getUser_id());
+        User currentUser = userService.getUserReferenceById(user_id);
 
         Habit habit = habitMapper.toEntity(habitDtoRequest);
         habit.setUser(currentUser);
 
-        habitRepo.save(habit);
+       return habitMapper.toDto_Response(habitRepo.save(habit));
     }
 
 
     //todo ___________________ Update_Habit ________________________
     @Override
     @Transactional
-    public void  updateHabit(Long id, Long userId, HabitUpdateRequestDto request) {
+    public HabitDtoResponse  updateHabit(Long id, Long userId, HabitUpdateRequestDto request) {
 
 //        Habit habit = habitRepo.findByIdAndUser_Id(habitDtoRequest.getId() ,habitDtoRequest.getUser_id())
 //                            .orElseThrow(HabitNotFoundException::new);
@@ -65,7 +65,7 @@ public class HabitServiceImpl implements HabitService {
         Habit habit = habitRepo.findByIdAndUserId(id ,userId)
                             .orElseThrow(HabitNotFoundException::new);
 
-        habitMapper.updateEntity(request , habit);
+       return habitMapper.updateEntity(request , habit);
     }
 
 

@@ -22,7 +22,7 @@ public interface UserMapper {
             nullValuePropertyMappingStrategy =
                     NullValuePropertyMappingStrategy.IGNORE
     )
-    void updateEntity(
+    UserDtoResponse updateEntity(
             UserUpdateRequestDto request,
             @MappingTarget User user
     );

@@ -13,6 +13,7 @@ import org.mapstruct.*;
 public interface HabitMapper {
 
     Habit toEntity (HabitDtoRequest habitDtoRequest);
+    Habit toEntity (HabitDtoResponse habitDtoResponse);
 
     HabitDtoRequest toDto_Request (Habit habit);
 
@@ -22,7 +23,7 @@ public interface HabitMapper {
             nullValuePropertyMappingStrategy =
                     NullValuePropertyMappingStrategy.IGNORE
     )
-    void updateEntity(
+    HabitDtoResponse updateEntity(
             HabitUpdateRequestDto habitDtoRequest,
             @MappingTarget Habit habit
     );

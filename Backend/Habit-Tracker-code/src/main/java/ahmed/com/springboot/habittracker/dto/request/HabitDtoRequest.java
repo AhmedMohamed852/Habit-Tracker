@@ -13,7 +13,8 @@ import java.time.LocalDate;
 public class HabitDtoRequest {
 
 
-    private Long id;
+//    @NotNull(message = "")
+//    private Long id;
 
     @NotBlank(message = "habit.name.is.required")
     private String name ;
@@ -27,6 +28,5 @@ public class HabitDtoRequest {
     @NotNull(message = "habit.frequency.is.required")
     private HabitFrequency frequency;
 
-    private Long user_id;
 
 }

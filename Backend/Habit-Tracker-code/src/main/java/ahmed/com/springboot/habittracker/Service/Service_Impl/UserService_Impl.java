@@ -32,26 +32,27 @@ public class UserService_Impl implements UserService {
     //todo ___________________ Creat_New_User  ________________________
     @Transactional
     @Override
-    public void creatUser(UserDtoRequest userDtoRequest) {
+    public UserDtoResponse creatUser(UserDtoRequest userDtoRequest) {
 
         validateUserUniqueness(userDtoRequest);
 
         User user = userMapper.toEntity(userDtoRequest);
         user.setPassword(userDtoRequest.getPassword());
 
-        userRepo.save(user);
+       return userMapper.toDto(userRepo.save(user));
     }
 
 
     //todo __________________ Update_User _____________________
     @Override
     @Transactional
-    public void updateUser(UserUpdateRequestDto userDtoRequest) {
+    public UserDtoResponse updateUser(UserUpdateRequestDto userDtoRequest) {
         User currentUser = userRepo.findById(userDtoRequest.getId()).orElseThrow(UserNotFoundException::new);
 
         validateUpdateUniqueness(userDtoRequest, currentUser);
 
-        userMapper.updateEntity(userDtoRequest, currentUser);
+      return   userMapper.updateEntity(userDtoRequest, currentUser);
+
     }
 
 

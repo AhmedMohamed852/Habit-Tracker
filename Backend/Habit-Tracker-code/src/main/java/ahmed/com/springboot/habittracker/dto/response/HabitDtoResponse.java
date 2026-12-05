@@ -16,6 +16,8 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class HabitDtoResponse {
 
+    private Long id;
+
     private String name ;
 
     private String description;
