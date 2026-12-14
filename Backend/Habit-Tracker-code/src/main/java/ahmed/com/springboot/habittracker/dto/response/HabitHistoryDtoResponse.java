@@ -15,6 +15,6 @@ public class HabitHistoryDtoResponse  {
 
     HabitDtoResponse habitDto;
 
-    Page<HabitLogDtoResponse> habitLogDto;
+    PageResponse<HabitLogDtoResponse> habitLogDto;
 
 }

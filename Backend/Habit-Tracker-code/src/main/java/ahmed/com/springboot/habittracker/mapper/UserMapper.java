@@ -1,7 +1,7 @@
 package ahmed.com.springboot.habittracker.mapper;
 
 
-import ahmed.com.springboot.habittracker.dto.request.UserDtoRequest;
+import ahmed.com.springboot.habittracker.dto.request.UserCreateRequestDto;
 import ahmed.com.springboot.habittracker.dto.request.UserUpdateRequestDto;
 import ahmed.com.springboot.habittracker.dto.response.UserDtoResponse;
 import ahmed.com.springboot.habittracker.model.entity.User;
@@ -13,7 +13,7 @@ public interface UserMapper {
 
 
     @Mapping(target = "password", ignore = true)
-    User toEntity (UserDtoRequest userDtoRequest);
+    User toEntity (UserCreateRequestDto userDtoRequest);
 
     UserDtoResponse toDto (User user);
 
@@ -22,7 +22,7 @@ public interface UserMapper {
             nullValuePropertyMappingStrategy =
                     NullValuePropertyMappingStrategy.IGNORE
     )
-    UserDtoResponse updateEntity(
+    void updateEntity(
             UserUpdateRequestDto request,
             @MappingTarget User user
     );

@@ -65,7 +65,8 @@ public class HabitServiceImpl implements HabitService {
         Habit habit = habitRepo.findByIdAndUserId(id ,userId)
                             .orElseThrow(HabitNotFoundException::new);
 
-       return habitMapper.updateEntity(request , habit);
+        habitMapper.updateEntity(request , habit);
+        return habitMapper.toDto_Response(habit);
     }
 
 
@@ -73,8 +74,8 @@ public class HabitServiceImpl implements HabitService {
     //todo ___________________ Get_Habit_ById ________________________
     @Override
     @Transactional(readOnly = true)
-    public HabitDtoResponse getHabitById(Long id) {
-       return habitMapper.toDto_Response(habitRepo.findById(id)
+    public HabitDtoResponse getHabitById(Long habitId , Long userId) {
+       return habitMapper.toDto_Response(habitRepo.findByIdAndUserId(habitId ,userId)
                         .orElseThrow(HabitNotFoundException::new));
     }
 

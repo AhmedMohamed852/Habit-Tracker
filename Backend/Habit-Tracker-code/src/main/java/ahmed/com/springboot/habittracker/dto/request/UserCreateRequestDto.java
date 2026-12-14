@@ -9,7 +9,7 @@ import lombok.*;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class UserDtoRequest {
+public class UserCreateRequestDto {
 
 
     @NotBlank(message = "your.name.must.not.be.blank")

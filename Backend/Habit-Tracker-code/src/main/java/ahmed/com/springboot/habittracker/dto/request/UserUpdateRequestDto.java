@@ -16,9 +16,6 @@ import lombok.Setter;
 @NoArgsConstructor
 public class UserUpdateRequestDto {
 
-    @NotNull(message = "your.id.must.not.null")
-    private Long id;
-
     @NotBlank(message = "your.name.must.not.be.blank")
     private String fullName;
 

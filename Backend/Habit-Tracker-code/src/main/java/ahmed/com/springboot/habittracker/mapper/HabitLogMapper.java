@@ -6,6 +6,8 @@ import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 import org.springframework.data.domain.Page;
 
+import java.util.List;
+
 
 @Mapper(componentModel = "spring" , unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface HabitLogMapper {
@@ -15,6 +17,8 @@ public interface HabitLogMapper {
     //HabitLogDto To_habitLogDto (HabitLog habitLog);
 
     HabitLogDtoResponse toDtoResponse (HabitLog habitLog);
+
+    List<HabitLogDtoResponse> toDtoResponse (Page<HabitLog> habitLog);
 
    // Page<HabitLogDtoResponse> toDtoResponse (Page<HabitLog> habitLog);
 

@@ -3,19 +3,19 @@ package ahmed.com.springboot.habittracker.Service;
 import ahmed.com.springboot.habittracker.dto.request.HabitHistoryRequestDto;
 import ahmed.com.springboot.habittracker.dto.response.HabitHistoryDtoResponse;
 import ahmed.com.springboot.habittracker.dto.response.HabitLogDtoResponse;
-import org.springframework.data.domain.Page;
+import ahmed.com.springboot.habittracker.dto.response.PageResponse;
 
 import java.time.LocalDate;
 
 public interface HabitLogService {
 
-    void  toggleLog(Long habitId);
+    HabitLogDtoResponse  toggleLog(Long habitId);
 
-    Page<HabitLogDtoResponse> getLogsByHabitId(Long habitId, int page);
+    PageResponse<HabitLogDtoResponse> getLogsByHabitId(Long habitId, int page);
 
-    HabitHistoryDtoResponse getHabitHistory(HabitHistoryRequestDto requestDto,Integer page, Long habitId);
+   HabitHistoryDtoResponse getHabitHistory(HabitHistoryRequestDto requestDto,Integer page, Long habitId);
 
-    void deleteLog(Long id);
+    void deleteLog(Long id, Long habitId);
 
 
 }

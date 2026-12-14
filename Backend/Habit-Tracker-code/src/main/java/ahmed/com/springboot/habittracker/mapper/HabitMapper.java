@@ -23,7 +23,7 @@ public interface HabitMapper {
             nullValuePropertyMappingStrategy =
                     NullValuePropertyMappingStrategy.IGNORE
     )
-    HabitDtoResponse updateEntity(
+    void updateEntity(
             HabitUpdateRequestDto habitDtoRequest,
             @MappingTarget Habit habit
     );

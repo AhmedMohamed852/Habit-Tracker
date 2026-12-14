@@ -5,6 +5,7 @@ import ahmed.com.springboot.habittracker.Service.HabitLogService;
 import ahmed.com.springboot.habittracker.dto.request.HabitHistoryRequestDto;
 import ahmed.com.springboot.habittracker.dto.response.HabitHistoryDtoResponse;
 import ahmed.com.springboot.habittracker.dto.response.HabitLogDtoResponse;
+import ahmed.com.springboot.habittracker.dto.response.PageResponse;
 import ahmed.com.springboot.habittracker.mapper.HabitLogMapper;
 import ahmed.com.springboot.habittracker.mapper.HabitMapper;
 import ahmed.com.springboot.habittracker.model.entity.Habit;
@@ -42,7 +43,7 @@ public class HabitLogServiceImpl implements HabitLogService {
     //todo ___________________ toggleLog _____________________
     @Override
     @Transactional
-    public void toggleLog(Long habitId) {
+    public HabitLogDtoResponse toggleLog(Long habitId) {
 
         validateId(habitId);
 
@@ -54,27 +55,29 @@ public class HabitLogServiceImpl implements HabitLogService {
 
         Optional<HabitLog> existingLog  = habitLogRepo.findByHabitIdAndLogDate(habitId, today);
 
-            if(existingLog.isPresent()) {
-                HabitLog habitLog = existingLog.get();
+        HabitLog habitLog;
+        if(existingLog.isPresent()) {
+            habitLog = existingLog.get();
 
                 habitLog.setCompleted(!habitLog.isCompleted());
 
-                // save automatically =>     @Transactional
+            // save automatically =>     @Transactional
             }else {
-                HabitLog habitLog = new HabitLog();
+            habitLog = new HabitLog();
                 habitLog.setLogDate(today);
                 habitLog.setCompleted(true);
                 habitLog.setHabit(habit);
 
                 habitLogRepo.save(habitLog);
-            }
+        }
+        return habitLogMapper.toDtoResponse(habitLog);
     }
 
 
     //todo ___________________ Get_Logs_By_Habit_Id _____________________
     @Override
     @Transactional(readOnly = true)
-    public Page<HabitLogDtoResponse> getLogsByHabitId(Long habitId, int page) {
+    public PageResponse<HabitLogDtoResponse> getLogsByHabitId(Long habitId, int page) {
 
         validateId(habitId);
 
@@ -82,13 +85,12 @@ public class HabitLogServiceImpl implements HabitLogService {
 
         Pageable pageable = PageRequest.of(page - 1, 5, Sort.by("id").descending());
 
-        Page<HabitLog> habitLogs = habitLogRepo.findAllByHabitId(habitId , pageable);
+        Page<HabitLogDtoResponse> habitLogs = habitLogRepo
+                .findAllByHabitId(habitId, pageable)
+                .map(habitLogMapper::toDtoResponse);
 
-//        if(!habitLogs.hasContent()) {
-//            throw new HabitLogNotFoundException();
-//        }
 
-       return habitLogs.map(habitLogMapper::toDtoResponse);
+        return PageResponse.from(habitLogs);
 
     }
 
@@ -119,10 +121,12 @@ public class HabitLogServiceImpl implements HabitLogService {
 
         HabitHistoryDtoResponse dtoResponse = new HabitHistoryDtoResponse();
 
+
+        Page<HabitLogDtoResponse> mappedLogs = habitLogs.map(habitLogMapper::toDtoResponse);
+
         dtoResponse.setHabitDto(habitMapper.toDto_Response(habit));
 
-        dtoResponse.setHabitLogDto(habitLogs.map(habitLogMapper::toDtoResponse));
-
+        dtoResponse.setHabitLogDto(PageResponse.from(mappedLogs));
 
         return dtoResponse;
     }
@@ -131,10 +135,10 @@ public class HabitLogServiceImpl implements HabitLogService {
     //todo ___________________ DeleteLogBy-Id _____________________
     @Override
     @Transactional
-    public void deleteLog(Long id) {
+    public void deleteLog(Long id , Long habitId) {
         validateId(id);
 
-        HabitLog habitLog = habitLogRepo.findById(id).orElseThrow(HabitLogNotFoundException::new);
+        HabitLog habitLog = habitLogRepo.findByIdAndHabitId(id ,habitId).orElseThrow(HabitLogNotFoundException::new);
 
         habitLogRepo.delete(habitLog);
     }

@@ -9,7 +9,7 @@ import lombok.*;
 @NoArgsConstructor
 public class UserDtoResponse {
 
-
+    private Long id;
     private String fullName;
 
     private String userName;

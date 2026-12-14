@@ -25,6 +25,8 @@ public interface HabitLog_Repo extends JpaRepository<HabitLog , Long> {
 
     boolean existsByHabitId(Long habitId);
 
+    Optional<HabitLog> findByIdAndHabitId(Long id, Long habitId);
+
     // Habit findAllByHabitId(Long habitId, Pageable pageable);
 
     //  Page<HabitLog> findAllByHabitId(Long habitId, Pageable pageable);

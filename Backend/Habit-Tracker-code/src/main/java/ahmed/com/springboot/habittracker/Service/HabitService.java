@@ -13,7 +13,7 @@ public interface HabitService {
 
     HabitDtoResponse updateHabit(Long id, Long userId, HabitUpdateRequestDto request);
 
-    HabitDtoResponse getHabitById(Long id);
+    HabitDtoResponse getHabitById(Long habitId , Long userId);
 
     Page<HabitDtoResponse> getAllHabits(Long userId, int page);
 

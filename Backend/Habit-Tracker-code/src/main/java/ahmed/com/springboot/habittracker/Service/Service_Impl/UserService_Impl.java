@@ -4,7 +4,7 @@ import ahmed.com.springboot.habittracker.CustomExceptions.EmailAlreadyExistsExce
 import ahmed.com.springboot.habittracker.CustomExceptions.UserNameAlreadyExistsException;
 import ahmed.com.springboot.habittracker.CustomExceptions.UserNotFoundException;
 import ahmed.com.springboot.habittracker.Service.UserService;
-import ahmed.com.springboot.habittracker.dto.request.UserDtoRequest;
+import ahmed.com.springboot.habittracker.dto.request.UserCreateRequestDto;
 import ahmed.com.springboot.habittracker.dto.request.UserUpdateRequestDto;
 import ahmed.com.springboot.habittracker.dto.response.UserDtoResponse;
 import ahmed.com.springboot.habittracker.mapper.UserMapper;
@@ -32,26 +32,29 @@ public class UserService_Impl implements UserService {
     //todo ___________________ Creat_New_User  ________________________
     @Transactional
     @Override
-    public UserDtoResponse creatUser(UserDtoRequest userDtoRequest) {
+    public UserDtoResponse creatUser(UserCreateRequestDto userDtoRequest) {
 
         validateUserUniqueness(userDtoRequest);
 
         User user = userMapper.toEntity(userDtoRequest);
         user.setPassword(userDtoRequest.getPassword());
 
-       return userMapper.toDto(userRepo.save(user));
+       User userResponse = userRepo.save(user);
+       return userMapper.toDto(userResponse);
+
     }
 
 
     //todo __________________ Update_User _____________________
     @Override
     @Transactional
-    public UserDtoResponse updateUser(UserUpdateRequestDto userDtoRequest) {
-        User currentUser = userRepo.findById(userDtoRequest.getId()).orElseThrow(UserNotFoundException::new);
+    public UserDtoResponse updateUser(UserUpdateRequestDto userDtoRequest,  Long user_id) {
+        User currentUser = userRepo.findById(user_id).orElseThrow(UserNotFoundException::new);
 
         validateUpdateUniqueness(userDtoRequest, currentUser);
 
-      return   userMapper.updateEntity(userDtoRequest, currentUser);
+        userMapper.updateEntity(userDtoRequest, currentUser);
+        return userMapper.toDto(currentUser);
 
     }
 
@@ -73,6 +76,13 @@ public class UserService_Impl implements UserService {
         return userMapper.toDto(user);
     }
 
+    //todo ________________ Get_UserByUserName __________________
+    @Override
+    public UserDtoResponse getUserByUserName(String username) {
+        User user = userRepo.findByUserName(username).orElseThrow(UserNotFoundException::new);
+        return userMapper.toDto(user);
+    }
+
     //todo ________________ Get_UserProxy_ById __________________
     @Override
     @Transactional(readOnly = true)
@@ -85,7 +95,7 @@ public class UserService_Impl implements UserService {
     //todo _________________ Validation _______________________
     //todo ____________________________________________________
 
-    private void validateUserUniqueness(UserDtoRequest request) {
+    private void validateUserUniqueness(UserCreateRequestDto request) {
 
         if (userRepo.existsByEmail(request.getEmail())) {
             throw new EmailAlreadyExistsException();
