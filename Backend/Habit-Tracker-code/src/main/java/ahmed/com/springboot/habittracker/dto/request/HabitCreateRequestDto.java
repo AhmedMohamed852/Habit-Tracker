@@ -10,7 +10,7 @@ import java.time.LocalDate;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class HabitDtoRequest {
+public class HabitCreateRequestDto {
 
 
 //    @NotNull(message = "")

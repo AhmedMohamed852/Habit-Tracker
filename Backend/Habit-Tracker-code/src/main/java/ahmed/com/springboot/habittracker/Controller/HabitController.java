@@ -1,13 +1,13 @@
 package ahmed.com.springboot.habittracker.Controller;
 
 import ahmed.com.springboot.habittracker.Service.HabitService;
-import ahmed.com.springboot.habittracker.dto.request.HabitDtoRequest;
+import ahmed.com.springboot.habittracker.dto.request.HabitCreateRequestDto;
 import ahmed.com.springboot.habittracker.dto.request.HabitUpdateRequestDto;
 import ahmed.com.springboot.habittracker.dto.response.HabitDtoResponse;
+import ahmed.com.springboot.habittracker.dto.response.PageResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,7 +26,7 @@ public class HabitController {
     //todo ___________________ Create New Habit _____________________
     @PostMapping  // ToDO ---> url = /api/v1/users/{userId}/habits
     public ResponseEntity<HabitDtoResponse> createNewHabit(@PathVariable Long userId ,
-                                                         @RequestBody @Valid HabitDtoRequest habitDtoRequest) {
+                                                         @RequestBody @Valid HabitCreateRequestDto habitDtoRequest) {
         HabitDtoResponse habitDtoResponse = habitService.createHabit(userId, habitDtoRequest);
         URI uri =  URI.create("/api/v1/users/" + userId +"/habits/" +habitDtoResponse.getId());
         return ResponseEntity.created(uri).body(habitDtoResponse);
@@ -57,8 +57,8 @@ public class HabitController {
 
 
     //todo ___________________ get All Habits  _____________________
-    @GetMapping  // ToDO ---> url = /api/v1/users/{userId}habits?page=1
-    public ResponseEntity<Page<HabitDtoResponse>> getAllHabits(@PathVariable Long userId ,@RequestParam int page) {
+    @GetMapping  // ToDO ---> url = /api/v1/users/{userId}/habits?page=1
+    public ResponseEntity<PageResponse<HabitDtoResponse>> getAllHabits(@PathVariable Long userId ,@RequestParam int page) {
         return ResponseEntity.ok(habitService.getAllHabits(userId , page));
     }
 

@@ -7,7 +7,7 @@ import ahmed.com.springboot.habittracker.model.entity.User;
 
 public interface UserService {
 
-    UserDtoResponse creatUser(UserCreateRequestDto userDtoRequest);
+    UserDtoResponse createUser(UserCreateRequestDto userDtoRequest);
 
     UserDtoResponse updateUser(UserUpdateRequestDto userDtoRequest  ,  Long user_id);
 

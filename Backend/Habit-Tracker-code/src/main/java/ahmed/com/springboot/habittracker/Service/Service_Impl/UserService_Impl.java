@@ -32,7 +32,7 @@ public class UserService_Impl implements UserService {
     //todo ___________________ Creat_New_User  ________________________
     @Transactional
     @Override
-    public UserDtoResponse creatUser(UserCreateRequestDto userDtoRequest) {
+    public UserDtoResponse createUser(UserCreateRequestDto userDtoRequest) {
 
         validateUserUniqueness(userDtoRequest);
 
@@ -62,7 +62,7 @@ public class UserService_Impl implements UserService {
     //todo ______________ Delete_UserBy_Id _____________________
     @Override
     @Transactional
-    public void deleteUserBy_Id(Long id) {
+    public void deleteUserById(Long id) {
         userRepo.delete(userRepo.findById(id).orElseThrow(UserNotFoundException::new));
     }
 
@@ -70,7 +70,7 @@ public class UserService_Impl implements UserService {
     //todo ________________ Get_UserBy_Id __________________
     @Override
     @Transactional(readOnly = true)
-    public UserDtoResponse getUserBy_id(Long id) {
+    public UserDtoResponse getUserById(Long id) {
 
         User user = userRepo.findById(id).orElseThrow(UserNotFoundException::new);
         return userMapper.toDto(user);

@@ -14,7 +14,7 @@ import lombok.Setter;
 public class LoginRequestDto {
 
     @NotBlank
-    private String username;
+    private String userName;
     @NotBlank
     private String password;
 }

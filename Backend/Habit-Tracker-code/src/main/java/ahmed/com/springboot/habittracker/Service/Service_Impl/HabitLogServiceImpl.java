@@ -124,7 +124,7 @@ public class HabitLogServiceImpl implements HabitLogService {
 
         Page<HabitLogDtoResponse> mappedLogs = habitLogs.map(habitLogMapper::toDtoResponse);
 
-        dtoResponse.setHabitDto(habitMapper.toDto_Response(habit));
+        dtoResponse.setHabitDto(habitMapper.toDtoResponse(habit));
 
         dtoResponse.setHabitLogDto(PageResponse.from(mappedLogs));
 

@@ -1,22 +1,16 @@
 package ahmed.com.springboot.habittracker.Service.Service_Impl;
 
-import ahmed.com.springboot.habittracker.CustomExceptions.EnValidUserNameOrPassword;
+import ahmed.com.springboot.habittracker.CustomExceptions.InvalidUserNameOrPasswordException;
 import ahmed.com.springboot.habittracker.Service.AuthService;
 import ahmed.com.springboot.habittracker.Service.UserService;
 import ahmed.com.springboot.habittracker.dto.request.LoginRequestDto;
 import ahmed.com.springboot.habittracker.dto.request.UserCreateRequestDto;
 import ahmed.com.springboot.habittracker.dto.response.UserDtoResponse;
-import ahmed.com.springboot.habittracker.mapper.HabitLogMapper;
-import ahmed.com.springboot.habittracker.mapper.HabitMapper;
 import ahmed.com.springboot.habittracker.mapper.UserMapper;
 import ahmed.com.springboot.habittracker.model.entity.User;
-import ahmed.com.springboot.habittracker.repository.HabitLog_Repo;
-import ahmed.com.springboot.habittracker.repository.Habit_Repo;
 import ahmed.com.springboot.habittracker.repository.User_Repo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -39,10 +33,10 @@ public class AuthServiceImpl implements AuthService {
     public UserDtoResponse login(LoginRequestDto loginRequestDto) {
 
        User user = userRepo.
-                findByUserName(loginRequestDto.getUsername()).orElseThrow(EnValidUserNameOrPassword::new);
+                findByUserName(loginRequestDto.getUserName()).orElseThrow(InvalidUserNameOrPasswordException::new);
 
         if (!loginRequestDto.getPassword().equals(user.getPassword())) {
-            throw new EnValidUserNameOrPassword();
+            throw new InvalidUserNameOrPasswordException();
         }
 
         return userMapper.toDto(user);
@@ -53,6 +47,6 @@ public class AuthServiceImpl implements AuthService {
     //todo ___________________ Crete New User _____________________
     @Override
     public UserDtoResponse register(UserCreateRequestDto userCreateRequestDto) {
-       return userService.creatUser(userCreateRequestDto);
+       return userService.createUser(userCreateRequestDto);
     }
 }
